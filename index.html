@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Dobar dan</title>
+<style>
+:root { --bg:#f3f6fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --accent-text:#ffffff; --border:#d1d5db; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#111827; --card:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --accent:#3b82f6; --accent-text:#ffffff; --border:#374151; }
+}
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  font-family: "Segoe UI", Arial, sans-serif; background:var(--bg); color:var(--text); }
+.kartica { background:var(--card); padding:2.5rem; border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.12);
+  inline-size:min(420px, 92vw); text-align:center; }
+h1 { margin:0 0 .5rem; font-size:2.4rem; }
+#sat { font-size:2rem; font-variant-numeric:tabular-nums; color:var(--accent); margin-block-end:.25rem; }
+#datum { color:var(--muted); margin-block-end:2rem; }
+.obrazac { display:flex; flex-direction:column; gap:.75rem; text-align:start; }
+label { font-size:.9rem; color:var(--muted); }
+input { padding:.65rem .8rem; border:1px solid var(--border); border-radius:8px; font-size:1rem;
+  background:var(--bg); color:var(--text); }
+button { margin-block-start:.5rem; padding:.75rem; border:0; border-radius:8px; background:var(--accent);
+  color:var(--accent-text); font-size:1rem; cursor:pointer; }
+button:hover { filter:brightness(1.1); }
+#rezultat { margin-block-start:1.5rem; font-size:1.3rem; font-weight:600; min-block-size:1.6rem; }
+</style>
+</head>
+<body>
+<main class="kartica">
+  <h1>Dobar dan!</h1>
+  <div id="sat">--:--:--</div>
+  <div id="datum"></div>
+  <div id="obrazac" class="obrazac">
+    <label for="ime">Ime</label>
+    <input id="ime" type="text" placeholder="npr. Danko" autocomplete="given-name">
+    <label for="prezime">Prezime</label>
+    <input id="prezime" type="text" placeholder="npr. Takač" autocomplete="family-name">
+    <button type="button" id="gumb">Prikaži</button>
+  </div>
+  <div id="rezultat" aria-live="polite"></div>
+</main>
+<script>
+  function osvjeziSat() {
+    var sada = new Date();
+    document.getElementById('sat').textContent = sada.toLocaleTimeString('hr-HR');
+    document.getElementById('datum').textContent = sada.toLocaleDateString('hr-HR',
+      { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  osvjeziSat();
+  setInterval(osvjeziSat, 1000);
+
+  function prikazi() {
+    var ime = document.getElementById('ime').value.trim();
+    var prezime = document.getElementById('prezime').value.trim();
+    var rez = document.getElementById('rezultat');
+    rez.textContent = (ime || prezime) ? (ime + ' ' + prezime).trim() : 'Molim upiši ime i prezime.';
+  }
+  document.getElementById('gumb').addEventListener('click', prikazi);
+  ['ime', 'prezime'].forEach(function (id) {
+    document.getElementById(id).addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); prikazi(); }
+    });
+  });
+</script>
+</body>
+</html>
